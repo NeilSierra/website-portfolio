@@ -7,6 +7,7 @@ import {
   skills,
   type SkillCategoryId,
 } from '@/data/skills';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { cn } from '@/lib/cn';
 
 const DotMatrixGridBackground = dynamic(
@@ -578,7 +579,7 @@ export function SkillsSection() {
               id="skills-heading"
               className="text-[clamp(2rem,3.6vw,3rem)] font-light leading-[0.98] tracking-[-0.035em] text-[var(--fg-primary)]"
             >
-              Skills
+              <ScrambleText text="Skills" />
             </h2>
             <p className="mx-auto mt-2.5 max-w-[54ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-[15px]">
               Select a category below to assemble its stack into cards.

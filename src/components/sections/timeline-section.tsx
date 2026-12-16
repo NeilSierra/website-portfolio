@@ -11,6 +11,8 @@ import {
   type TimelineEntry,
 } from '@/data/timeline';
 import { IsometricGridBackground } from '@/components/interactive/isometric-grid-bg';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { cn } from '@/lib/cn';
 
 const FloatingGeometry = dynamic(
@@ -117,7 +119,7 @@ export function TimelineSection() {
             id="experience-heading"
             className="text-[clamp(2rem,3.6vw,3rem)] font-light leading-[0.98] tracking-[-0.035em] text-[var(--fg-primary)]"
           >
-            Achievements
+            <ScrambleText text="Achievements" />
           </h2>
           <p className="mt-2 max-w-[52ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-[15px]">
             Education, competitions, awards, and verified certifications. Hover an item to preview its certificate or poster.
@@ -125,7 +127,7 @@ export function TimelineSection() {
         </div>
 
         {/* Accordions Frame */}
-        <div className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
+        <RevealCard className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -top-[5px] -left-[5px] h-2.5 w-2.5 border-t border-l border-[var(--fg-muted)]"
@@ -292,7 +294,7 @@ export function TimelineSection() {
             );
           })}
           </div>
-        </div>
+        </RevealCard>
       </div>
 
       {/* Cursor-Following Top-Right Preview Tooltip (Image + Short Description) */}

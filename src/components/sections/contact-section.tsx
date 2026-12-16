@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { ArrowUpRight, Briefcase, FileText, Mail, MapPin } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { CopyEmailButton } from '@/components/interactive/copy-email-button';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { StaticShapesBackground } from '@/components/interactive/static-shapes-bg';
 import { SocialIcon } from '@/components/ui/social-icon';
 import { cn } from '@/lib/cn';
@@ -25,7 +27,7 @@ export function ContactSection() {
             id="contact-heading"
             className="text-[clamp(2rem,3.6vw,3rem)] font-light leading-[0.98] tracking-[-0.035em] text-[var(--fg-primary)]"
           >
-            Contact me
+            <ScrambleText text="Contact me" />
           </h2>
           <p className="mt-2 max-w-[54ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-[15px]">
             Open to software engineering internships, junior full-stack roles, and select freelance or contract work.
@@ -33,7 +35,7 @@ export function ContactSection() {
         </div>
 
         {/* Centered Architectural Contact Frame */}
-        <div className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
+        <RevealCard className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
           {/* Outer Corner Registration Crosshairs */}
           <span
             aria-hidden="true"
@@ -150,7 +152,7 @@ export function ContactSection() {
               ))}
             </ul>
           </div>
-        </div>
+        </RevealCard>
       </div>
     </section>
   );

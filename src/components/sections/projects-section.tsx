@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { projects } from '@/data/projects';
 import { ProjectCover } from '@/components/ui/project-cover';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { cn } from '@/lib/cn';
 import { consumeRestoreState, saveReturnState } from '@/lib/scroll-return';
 
@@ -114,7 +116,7 @@ export function ProjectsSection() {
             id="projects-heading"
             className="text-[clamp(2rem,3.75vw,3.25rem)] font-light leading-[1.05] tracking-[-0.03em] text-[var(--fg-primary)]"
           >
-            My projects
+            <ScrambleText text="My projects" />
           </h2>
           <p className="mt-2.5 max-w-[54ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-base">
             Selected web platforms, mobile apps, and client builds. Click any card for full details.
@@ -151,6 +153,7 @@ export function ProjectsSection() {
       </div>
 
       {/* 3-Card Visible / 6-Total Carousel Slider (overflow-visible so adjacent cards peek into margins) */}
+      <RevealCard>
       <div
         role="region"
         aria-roledescription="carousel"
@@ -302,6 +305,7 @@ export function ProjectsSection() {
           </div>
         </motion.div>
       </div>
+      </RevealCard>
 
       {/* Step Dots */}
       <div className="mt-6 flex items-center justify-center gap-1.5">

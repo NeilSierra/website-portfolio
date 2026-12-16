@@ -7,6 +7,8 @@ import { SwissHeader } from '@/components/layout/swiss-header';
 import { SwissFooter } from '@/components/layout/swiss-footer';
 import { TopographyCanvas } from '@/components/interactive/topography-canvas';
 import { BackNavigationButton } from '@/components/interactive/back-navigation-button';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { ProjectCover } from '@/components/ui/project-cover';
 import { getButtonClassName } from '@/components/ui/button';
 
@@ -71,6 +73,7 @@ export default async function ProjectCaseStudyPage({
         </BackNavigationButton>
 
         {/* Unified Architectural Dossier Frame */}
+        <RevealCard>
         <article className="card-surface-gradient relative mt-6 rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
           <span
             aria-hidden="true"
@@ -102,7 +105,7 @@ export default async function ProjectCaseStudyPage({
             </div>
 
             <h1 className="mt-4 text-[clamp(2rem,3.8vw,3.15rem)] font-light leading-[1.04] tracking-[-0.035em] text-[var(--fg-primary)]">
-              {project.title}
+              <ScrambleText text={project.title} />
             </h1>
 
             <p className="mt-3 max-w-3xl text-base leading-[1.6] text-[var(--fg-secondary)] sm:text-[17px]">
@@ -221,6 +224,7 @@ export default async function ProjectCaseStudyPage({
             ))}
           </div>
         </article>
+        </RevealCard>
 
         {/* Next Project */}
         {nextProject && nextProject.slug !== project.slug ? (

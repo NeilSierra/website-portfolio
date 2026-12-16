@@ -7,6 +7,8 @@ import { SwissFooter } from '@/components/layout/swiss-footer';
 import { TopographyCanvas } from '@/components/interactive/topography-canvas';
 import { BackNavigationButton } from '@/components/interactive/back-navigation-button';
 import { ArchiveReturnTracker } from '@/components/interactive/archive-return-tracker';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 import { ProjectCover } from '@/components/ui/project-cover';
 
 export const metadata: Metadata = {
@@ -52,7 +54,7 @@ export default function ProjectsArchivePage() {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-light leading-[0.98] tracking-[-0.035em] text-[var(--fg-primary)]">
-                My projects
+                <ScrambleText text="My projects" />
               </h1>
               <p className="mt-2 max-w-[54ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-[15px]">
                 Full-stack web platforms, mobile builds, and client work. Select any project to read the full case study.
@@ -66,12 +68,12 @@ export default function ProjectsArchivePage() {
 
         <ArchiveReturnTracker>
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="card-surface-gradient group relative flex flex-col rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs [-webkit-tap-highlight-color:transparent] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--border-strong)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            >
+            {projects.map((project, idx) => (
+              <RevealCard key={project.slug} delay={idx * 0.05} className="h-full">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="card-surface-gradient group relative flex h-full flex-col rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs [-webkit-tap-highlight-color:transparent] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--border-strong)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-[5px] -left-[5px] h-2.5 w-2.5 border-t border-l border-[var(--fg-muted)] transition-colors group-hover:border-[var(--accent)]"
@@ -116,6 +118,7 @@ export default function ProjectsArchivePage() {
                 </p>
               </div>
             </Link>
+              </RevealCard>
             ))}
           </div>
         </ArchiveReturnTracker>

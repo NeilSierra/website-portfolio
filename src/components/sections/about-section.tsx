@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { profile } from '@/data/profile';
 import { getGitHubActivity } from '@/lib/github';
 import { AboutInteractive } from '@/components/sections/about-interactive';
+import { RevealCard } from '@/components/interactive/reveal-card';
+import { ScrambleText } from '@/components/interactive/scramble-text';
 
 async function AboutInteractiveWithData() {
   const githubData = await getGitHubActivity(profile.githubUsername);
@@ -59,7 +61,7 @@ export function AboutSection() {
               id="about-heading"
               className="text-[clamp(2rem,3.6vw,3rem)] font-light leading-[0.98] tracking-[-0.035em] text-[var(--fg-primary)]"
             >
-              About me
+              <ScrambleText text="About me" />
             </h2>
             <p className="mt-2 max-w-[46ch] text-sm leading-[1.6] text-[var(--fg-secondary)] sm:text-[15px]">
               3rd-year BSIT student in Cavite building full-stack web apps and mobile tools.
@@ -71,7 +73,7 @@ export function AboutSection() {
         </div>
 
         {/* Accordions Frame */}
-        <div className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
+        <RevealCard className="card-surface-gradient relative rounded-[10px] border border-[var(--border-hairline)] backdrop-blur-xs">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -top-[5px] -left-[5px] h-2.5 w-2.5 border-t border-l border-[var(--fg-muted)]"
@@ -91,7 +93,7 @@ export function AboutSection() {
           <Suspense fallback={<AboutSkeleton />}>
             <AboutInteractiveWithData />
           </Suspense>
-        </div>
+        </RevealCard>
       </div>
     </section>
   );
