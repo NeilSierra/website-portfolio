@@ -55,6 +55,6 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/NeilSierra', handle: '@NeilSierra' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/neil-sierra', handle: 'in/neil-sierra' },
     { label: 'Facebook', href: 'https://www.facebook.com/neilalfred.sierra', handle: 'neilalfred.sierra' },
-    { label: 'Instagram', href: 'https://www.instagram.com/br1xk', handle: '@br1xk' },
+    { label: 'Instagram', href: 'https://www.instagram.com/br1xk_', handle: '@br1xk_' },
   ],
 } as const;
